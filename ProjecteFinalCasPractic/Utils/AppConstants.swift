@@ -9,7 +9,11 @@ import Foundation
 
 struct AppConstants {
     static let noInfo = "informacio no disponible"
+    static let promptVideoclip = "Cerca un videoclip"
     static let rowImageSize: CGFloat = 90
     static let detailImageSize: CGFloat = 250
     static let imageCornerRadius: CGFloat = 10
+    static let URLItunes = "https://itunes.apple.com/search"
+    static let noPrompt = "No s'ha afegit cap text"
+    static let invalidURL = "La URL no és vàlida"
 }

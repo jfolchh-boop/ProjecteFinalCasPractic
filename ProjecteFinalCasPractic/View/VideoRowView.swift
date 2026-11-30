@@ -2,48 +2,20 @@
 //  VideoRowView.swift
 //  ProjecteFinalCasPractic
 //
-//  Created by Josep Folch on 30/11/26.
+//  Created by Josep Folch on 26/11/26.
 //
 
 import SwiftUI
 
 struct VideoRowView: View {
-    private let imageSize: CGFloat = 90
+    private let imageSize: CGFloat = AppConstants.rowImageSize //Canvi de la constant
 
     let video: Track
 
     var body: some View {
         HStack(spacing: 15) {
-            if let caratula = video.artworkUrl,
-               let url = URL(string: caratula) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .empty:
-                        ProgressView()
-                            .frame(width: imageSize, height: imageSize)
-
-                    case .success(let image):
-                        image
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: imageSize, height: imageSize)
-                            .clipped()
-                            .cornerRadius(10)
-
-                    case .failure:
-                        Image(systemName: "video")
-                            .resizable()
-                            .frame(width: imageSize, height: imageSize)
-
-                    @unknown default:
-                        EmptyView()
-                    }
-                }
-            } else {
-                Image(systemName: "video")
-                    .resizable()
-                    .frame(width: imageSize, height: imageSize)
-            }
+            ArtworkView(artworkUrl: video.artworkUrl, imageSize: imageSize)  //Uso la función de Laia en TrackFromatter
+           
 
             VStack(alignment: .leading) {
                 Text(video.trackName)

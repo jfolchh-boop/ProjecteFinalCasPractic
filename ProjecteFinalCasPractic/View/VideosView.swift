@@ -2,7 +2,7 @@
 //  VideosView.swift
 //  ProjecteFinalCasPractic
 //
-//  Created by Laia (user306329) on 11/25/26.
+//  Created by Josep Folch on 26/11/26.
 //
 
 import SwiftUI
@@ -29,7 +29,12 @@ struct VideosView: View {
                 Text(errorMessage)
             }
         }
-        .searchable(text: $searchText)
+        .searchable(
+            text: $searchText,
+            placement:
+                    .navigationBarDrawer(displayMode: .always),
+            prompt: AppConstants.promptVideoclip
+        )
         .onSubmit(of: .search) {
             videoStore.getDataFromAPI(term: searchText)
         }
