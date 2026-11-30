@@ -21,17 +21,19 @@ struct SongsView: View {
                 ProgressView()
             case .loaded(let songs):
                 List(songs){song in
-                    SongRowView(song: song)
+                    NavigationLink(destination: SongDetailView(song: song)) {
+                        SongRowView(song: song)
+                    }
                 }
             case .error(let errorMessage):
                 Text(errorMessage)
             }
         }
-        
-
     }
 }
 
 #Preview {
-    SongsView().environment(SongStore())
+    NavigationStack {
+        SongsView().environment(SongStore())
+    }
 }
