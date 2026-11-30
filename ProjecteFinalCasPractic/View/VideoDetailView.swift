@@ -4,11 +4,12 @@
 //
 //  Created by Josep Folch on 30/11/26.
 //
-
+import AVKit
 import SwiftUI
 
 struct VideoDetailView: View {
     let video: Track
+    
     
     var body: some View {
         ScrollView {
@@ -20,21 +21,19 @@ struct VideoDetailView: View {
                 Text(video.artistName)
                     .font(.title3)
                     .padding()
-                
-                Divider()
-                HStack {
-                    Text("Àlbum")
-                        .font(.headline)
-                    Spacer()
-                    if let collectionName = video.collectionName {
-                        Text(collectionName)
-                            .font(.body)
-                    }else {
-                        Text(AppConstants.noInfo)
-                            .font(.subheadline.italic())
+                if let previewUrl = video.previewUrl {
+                    if let videoUrl = URL(string:previewUrl){
+                        VideoPlayer(player: AVPlayer(url: videoUrl)).aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    }else{
+                        Text(AppConstants.invalidURL)
                     }
+                    
+                }else{
+                    Text(AppConstants.noInfo)
+                        .font(.subheadline.italic())
                 }
-                .padding()
+                
+                
                 Divider()
                 HStack {
                     Text("Gènere")
@@ -78,20 +77,7 @@ struct VideoDetailView: View {
                 }
                 .padding()
                 Divider()
-                HStack {
-                    Text("Preu")
-                        .font(.headline)
-                    Spacer()
-                    if let trackPrice = video.trackPrice {
-                        Text("\(trackPrice, specifier: "%.2f") \(video.currency ?? "")")
-                            .font(.body)
-                    }else {
-                        Text(AppConstants.noInfo)
-                            .font(.subheadline.italic())
-                    }
-                }
-                .padding()
-                Divider()
+                
             }
             .padding()
         }

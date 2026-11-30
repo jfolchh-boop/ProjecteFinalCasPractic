@@ -22,7 +22,9 @@ struct VideosView: View {
 
             case .loaded(let videos):
                 List(videos) { video in
-                    VideoRowView(video: video)
+                    NavigationLink(destination: VideoDetailView(video: video)) {
+                        VideoRowView(video: video)
+                    }
                 }
 
             case .error(let errorMessage):
