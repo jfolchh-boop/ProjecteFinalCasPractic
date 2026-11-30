@@ -21,9 +21,13 @@ struct VideosView: View {
                 ProgressView()
 
             case .loaded(let videos):
-                List(videos) { video in
-                    NavigationLink(destination: VideoDetailView(video: video)) {
-                        VideoRowView(video: video)
+                if videos.isEmpty{
+                    Text(AppConstants.videoNotFound)
+                }else{
+                    List(videos) { video in
+                        NavigationLink(destination: VideoDetailView(video: video)) {
+                            VideoRowView(video: video)
+                        }
                     }
                 }
 

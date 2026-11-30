@@ -16,5 +16,4 @@ struct AppConstants {
     static let URLItunes = "https://itunes.apple.com/search"
     static let noPrompt = "No s'ha afegit cap text"
     static let invalidURL = "La URL no és vàlida"
-    static let videoSize: CGFloat = 20
-}
+    static let videoNotFound = "No s'ha trobat cap videoclip"}
