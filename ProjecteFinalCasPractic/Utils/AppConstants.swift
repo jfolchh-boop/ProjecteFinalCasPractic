@@ -17,4 +17,7 @@ struct AppConstants {
     static let promptSong = "Cerca per títol o artista"
     static let noPrompt = "No s'ha afegit cap text"
     static let invalidURL = "La URL no és vàlida"
-    static let videoNotFound = "No s'ha trobat cap videoclip"}
+    static let videoNotFound = "No s'ha trobat cap videoclip"
+    static let noResults = "No s'ha trobat cap resultat"
+    static let tryAgain = "Torna-ho a provar"
+}

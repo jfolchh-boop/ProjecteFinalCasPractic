@@ -11,8 +11,14 @@ import Foundation
 @Observable
 class SongStore{
     private(set) var state = APIState.idle
+    private var searchTask: Task<Void, Never>?
+    /*Task: representa la tasca asíncrona.
+     Void: la tasca no retorna cap valor.
+     Never: la tasca no propaga errors, perquè els gestionem internament amb do-catch.
+     ?: permet que inicialment no hi hagi cap tasca.*/
     
     func getDataFromAPI(term: String){
+        searchTask?.cancel() //Cancel·lem la tasca.
         let trimmedText = term.trimmingCharacters(in: .whitespacesAndNewlines)
         
         guard trimmedText.isEmpty == false else {
@@ -21,33 +27,30 @@ class SongStore{
         }
         state = APIState.loading
         
-        /*var components = URLComponents(string: AppConstants.URLItunes)
-        components?.queryItems=[
-            URLQueryItem(name: "term", value: trimmedText),
-            URLQueryItem(name: "media", value: "music"),
-            URLQueryItem(name: "entity", value: "song"),
-            URLQueryItem(name: "limit", value: "10")
-        ]
-        guard let urlString = components?.url?.absoluteString else{
-            state = APIState.error(AppConstants.invalidURL)
-            return
-        }*/
         guard let urlString = APIService.buildSearchURL(term: trimmedText, media: "music", entity: "song", limit: 10)else{
             state = APIState.error(AppConstants.invalidURL)
             return
         }
               
-        Task{
+        searchTask=Task{ //Guardem la tasca per gestionar les peticions asíncrones simultànies
             do{
                 let tracks = try await APIService.fetchData(stringURL: urlString)
+                guard !Task.isCancelled else { //Comprovem si la tasca que està executant (la que arriba aquí) aquest codi ha estat cancel·lada.
+                    return
+                }
                 state = .loaded(tracks)
             }catch{
+                guard !Task.isCancelled else {
+                    return
+                }
                 state = .error(error.localizedDescription)
             }
         }
     }
     
     func resetSearch() {
+        searchTask?.cancel()
+        searchTask = nil //Deixem de conservar la referència a la tasca anterior quan restablim la cerca.
         state = APIState.idle
     }
 }

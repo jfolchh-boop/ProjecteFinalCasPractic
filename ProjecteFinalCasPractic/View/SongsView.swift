@@ -16,19 +16,25 @@ struct SongsView: View {
             switch(songStore.state){
             case .idle:
                 Text("Escriu per cercar cançons")
-                /*Button("Escriu per cercar cançons"){
-                    songStore.getDataFromAPI(term: searchText)
-                }*/
             case .loading:
                 ProgressView()
             case .loaded(let songs):
-                List(songs){song in
-                    NavigationLink(destination: SongDetailView(song: song)) {
-                        SongRowView(song: song)
+                if songs.isEmpty {
+                    Text(AppConstants.noResults)
+                }else {
+                    List(songs){song in
+                        NavigationLink(destination: SongDetailView(song: song)) {
+                            SongRowView(song: song)
+                        }
                     }
                 }
             case .error(let errorMessage):
-                Text(errorMessage)
+                VStack {
+                    Text(errorMessage)
+                    Button(AppConstants.tryAgain){
+                        songStore.getDataFromAPI(term: searchText)
+                    }
+                }
             }
         }
         // Mostrar el cercador i vincular el text.
