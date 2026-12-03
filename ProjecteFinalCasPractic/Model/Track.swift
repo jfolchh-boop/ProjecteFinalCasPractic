@@ -37,7 +37,7 @@ struct Track: Codable, Identifiable, Equatable {
     }
 }
 
-//hen de fer una nova estructura perque el JSON que torna itunes té primer informació sobre els resultats de cerca, la quantitat. I després anidat hi ha l'array de cançons
+//hem de fer una nova estructura perque el JSON que torna itunes té primer informació sobre els resultats de cerca, la quantitat. I després anidat hi ha l'array de cançons
 struct SearchResponse: Codable {
     let results: [Track]
 }

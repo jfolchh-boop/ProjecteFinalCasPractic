@@ -16,6 +16,7 @@ class SongStore{
      Void: la tasca no retorna cap valor.
      Never: la tasca no propaga errors, perquè els gestionem internament amb do-catch.
      ?: permet que inicialment no hi hagi cap tasca.*/
+    private(set) var sortOption: SortOption = SortOption.releaseDate
     
     func getDataFromAPI(term: String){
         searchTask?.cancel() //Cancel·lem la tasca.
@@ -38,12 +39,12 @@ class SongStore{
                 guard !Task.isCancelled else { //Comprovem si la tasca que està executant (la que arriba aquí) aquest codi ha estat cancel·lada.
                     return
                 }
-                state = .loaded(tracks)
+                state = APIState.loaded(sortTracks(tracks))
             }catch{
                 guard !Task.isCancelled else {
                     return
                 }
-                state = .error(error.localizedDescription)
+                state = APIState.error(error.localizedDescription)
             }
         }
     }
@@ -52,5 +53,30 @@ class SongStore{
         searchTask?.cancel()
         searchTask = nil //Deixem de conservar la referència a la tasca anterior quan restablim la cerca.
         state = APIState.idle
+    }
+    
+    func setSortOption(_ option: SortOption) {
+        //print(option.rawValue)
+        sortOption = option
+            if case APIState.loaded(let tracks) = state {
+                state = APIState.loaded(sortTracks(tracks))
+            }
+    }
+    
+    private func sortTracks(_ tracks: [Track]) -> [Track] {
+        switch sortOption {
+            case .title:
+            return tracks.sorted {
+                $0.trackName < $1.trackName
+            }
+        case .releaseDate:
+            return tracks.sorted {
+                $0.releaseDate ?? "" > $1.releaseDate ?? ""
+            }
+        case .duration:
+            return tracks.sorted {
+                $0.trackTimeMillis ?? Int.max  > $1.trackTimeMillis ?? Int.max //Int.max pq les cançons sense durada quedin al final.
+            }
+        }
     }
 }

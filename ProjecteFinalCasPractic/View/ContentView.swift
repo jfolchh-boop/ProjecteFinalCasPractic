@@ -14,22 +14,22 @@ struct ContentView: View {
             //Text("Pantalla principal")
             NavigationStack {
                 SongsView()
-                    .navigationTitle("Songs")
+                    .navigationTitle("Cançons")
                     .navigationBarTitleDisplayMode(.inline)
             }
             .tabItem {
-                Label("Songs", systemImage: "music.note.list")
+                Label("Cançons", systemImage: "music.note.list")
             }
             		
             NavigationStack {
                 //Text("Pantalla de perfil")
                 VideosView()
-                    .navigationTitle("Music Videos")
+                    .navigationTitle("Videos Musicals")
                     .navigationBarTitleDisplayMode(.inline)
                 
             }
             .tabItem {
-                Label("Music Videos", systemImage: "video")
+                Label("Videos Musicals", systemImage: "video")
             }
         }
         /*
