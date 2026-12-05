@@ -39,7 +39,7 @@ class SongStore{
                 guard !Task.isCancelled else { //Comprovem si la tasca que està executant (la que arriba aquí) aquest codi ha estat cancel·lada.
                     return
                 }
-                state = APIState.loaded(sortTracks(tracks))
+                state = APIState.loaded(TrackSorter.sortTracks(tracks, by: sortOption))
             }catch{
                 guard !Task.isCancelled else {
                     return
@@ -59,24 +59,7 @@ class SongStore{
         //print(option.rawValue)
         sortOption = option
             if case APIState.loaded(let tracks) = state {
-                state = APIState.loaded(sortTracks(tracks))
+                state = APIState.loaded(TrackSorter.sortTracks(tracks, by: sortOption))
             }
-    }
-    
-    private func sortTracks(_ tracks: [Track]) -> [Track] {
-        switch sortOption {
-            case .title:
-            return tracks.sorted {
-                $0.trackName < $1.trackName
-            }
-        case .releaseDate:
-            return tracks.sorted {
-                $0.releaseDate ?? "" > $1.releaseDate ?? ""
-            }
-        case .duration:
-            return tracks.sorted {
-                $0.trackTimeMillis ?? Int.max  > $1.trackTimeMillis ?? Int.max //Int.max pq les cançons sense durada quedin al final.
-            }
-        }
     }
 }

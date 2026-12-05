@@ -43,6 +43,7 @@ struct SongsView: View {
                                     Text(songStore.sortOption.rawValue)
                                     Image(systemName: "arrow.up.arrow.down")
                                 }
+                                //.padding()
                             }
                         }
                         .padding(.horizontal)
@@ -62,31 +63,6 @@ struct SongsView: View {
                 }
             }
         }
-        /*.toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                /*Button {
-                    print("Botó premut")
-                } label: {
-                    Image(systemName: "plus")
-                }*/
-                Menu {
-                    Button(SortOption.title.rawValue) {
-                        songStore.setSortOption(SortOption.title)
-                        //print("\(SortOption.title.rawValue) seleccionada")
-                    }
-                    Button(SortOption.duration.rawValue) {
-                        songStore.setSortOption(SortOption.duration)
-                        //print("\(SortOption.duration.rawValue) seleccionada")
-                    }
-                    Button(SortOption.releaseDate.rawValue) {
-                        songStore.setSortOption(SortOption.releaseDate)
-                        //print("\(SortOption.releaseDate .rawValue) seleccionada")
-                    }
-                } label: {
-                    Image(systemName: "arrow.up.arrow.down")
-                }
-            }
-        }*/
         // Mostrar el cercador i vincular el text.
         .searchable(text: $searchText,
                     placement:.navigationBarDrawer(displayMode: .always),
