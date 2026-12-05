@@ -15,12 +15,14 @@ struct SongsView: View {
         VStack {
             switch(songStore.state){
             case .idle:
-                Text("Escriu per cercar cançons")
+                //Text("Escriu per cercar cançons")
+                SearchWelcomeView(message:"Escriu per començar la cerca")
             case .loading:
                 ProgressView()
             case .loaded(let songs):
                 if songs.isEmpty {
-                    Text(AppConstants.noResults)
+                    //Text(AppConstants.noResults)
+                    SearchWelcomeView(message:AppConstants.noResults)
                 }else {
                     VStack {
                         HStack {

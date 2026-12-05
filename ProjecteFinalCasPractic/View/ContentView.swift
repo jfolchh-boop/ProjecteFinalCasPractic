@@ -29,7 +29,7 @@ struct ContentView: View {
                 
             }
             .tabItem {
-                Label("Videos Musicals", systemImage: "video")
+                Label("Vide*os Musicals", systemImage: "video")
             }
         }
         /*
