@@ -18,21 +18,11 @@ class VideoStore{
                     state = APIState.error(AppConstants.noPrompt)
                     return
                 }
-                /*guard let userId = Int(trimmedText) else {
-                    state = APIState.error("Invalid userId")
-                    return
-                }*/
-                var components = URLComponents(string: AppConstants.URLItunes)
-                components?.queryItems=[
-                    URLQueryItem(name: "term", value: "\(trimmedText)"),
-                    URLQueryItem(name: "media", value: "musicVideo"),
-                    URLQueryItem(name: "entity", value: "musicVideo"),
-                    URLQueryItem(name: "limit", value: "10")
-                ]
-                guard let urlString = components?.url?.absoluteString else{
+                guard let urlString = APIService.buildSearchURL(term: trimmedText, media: "musicVideo", entity: "musicVideo", limit: 10)else{
                     state = APIState.error(AppConstants.invalidURL)
                     return
                 }
+               
         Task{
             do{
                 let tracks = try await APIService.fetchData(stringURL: urlString)
