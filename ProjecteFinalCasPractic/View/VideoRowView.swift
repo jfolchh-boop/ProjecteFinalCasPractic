@@ -20,6 +20,7 @@ struct VideoRowView: View {
             VStack(alignment: .leading) {
                 Text(video.trackName)
                     .font(.headline.bold())
+                    .lineLimit(2) // si no ho poso alguns noms quedaven llarguíssims i desmuntaven l'alçada de les rows. Aixi limitem a 2 linies
 
                 Text(video.artistName)
                     .font(.subheadline)

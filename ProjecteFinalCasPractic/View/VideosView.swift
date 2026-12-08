@@ -15,7 +15,8 @@ struct VideosView: View {
         VStack {
             switch videoStore.state {
             case .idle:
-                Text("Escriu per cercar videoclips")
+                //Text("Escriu per cercar cançons")
+                SearchWelcomeView(message:"Escriu per començar la cerca de videoclips")
 
             case .loading:
                 ProgressView()
@@ -32,7 +33,14 @@ struct VideosView: View {
                 }
 
             case .error(let errorMessage):
-                Text(errorMessage)
+                VStack{
+                    Text(errorMessage)
+                    Button(AppConstants.tryAgain){
+                        //print("Reintentant la cerca:", searchText)
+                        videoStore.getDataFromAPI(term: searchText)
+                    }
+                }
+                .padding(.horizontal, 24) //poso un padding perque no quedi el text d'error a sang
             }
         }
         .searchable(
@@ -43,6 +51,12 @@ struct VideosView: View {
         )
         .onSubmit(of: .search) {
             videoStore.getDataFromAPI(term: searchText)
+        }
+        // Detectar modificacions del text. (Copiat del codi de SongsView) Reiniciarem el cercador quan apreti la x i posarem el state a idle
+        .onChange(of: searchText) {
+            if searchText.isEmpty {
+                videoStore.resetSearch()
+            }
         }
     }
 }

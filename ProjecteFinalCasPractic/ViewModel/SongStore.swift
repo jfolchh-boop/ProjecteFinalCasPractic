@@ -50,7 +50,10 @@ class SongStore{
     }
     
     func resetSearch() {
-        searchTask?.cancel()
+        /*if let task = searchTask {
+         task.cancel()
+         }*/
+        searchTask?.cancel() //Codi resumit de lo d'adalt amb el ?
         searchTask = nil //Deixem de conservar la referència a la tasca anterior quan restablim la cerca.
         state = APIState.idle
     }
