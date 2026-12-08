@@ -20,4 +20,6 @@ struct AppConstants {
     static let videoNotFound = "No s'ha trobat cap videoclip"
     static let noResults = "No s'ha trobat cap resultat"
     static let tryAgain = "Torna-ho a provar"
+    static let artworkThumbnailSizeToken = "100x100bb"
+    static let artworkDetailSizeToken = "600x600bb"
 }

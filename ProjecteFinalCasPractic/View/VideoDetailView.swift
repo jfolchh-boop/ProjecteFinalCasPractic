@@ -14,8 +14,14 @@ struct VideoDetailView: View {
     var body: some View {
         ScrollView {
             VStack {
-                ArtworkView(artworkUrl: video.artworkUrl, imageSize: AppConstants.detailImageSize)
-                    .padding()
+                ArtworkView(
+                    artworkUrl: video.artworkUrl?.replacingOccurrences(
+                        of: AppConstants.artworkThumbnailSizeToken,
+                        with: AppConstants.artworkDetailSizeToken
+                    ),
+                    imageSize: AppConstants.detailImageSize
+                )
+                .padding()
                 Text(video.trackName)
                     .font(.title2.bold())
                 Text(video.artistName)
