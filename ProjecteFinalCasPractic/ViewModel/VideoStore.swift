@@ -17,7 +17,10 @@ class VideoStore{
      Never: la tasca no propaga errors, perquè els gestionem internament amb do-catch.
      ?: permet que inicialment no hi hagi cap tasca.*/
     func resetSearch(){
-        searchTask?.cancel()
+        /*if let task = searchTask {
+         task.cancel()
+         }*/
+        searchTask?.cancel() //Codi resumit de lo d'adalt amb el ?
         searchTask = nil //Deixem de conservar la referència a la tasca anterior quan restablim la cerca.
         state = APIState.idle
     }
