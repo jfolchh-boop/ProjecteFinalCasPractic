@@ -23,7 +23,8 @@ struct VideosView: View {
 
             case .loaded(let videos):
                 if videos.isEmpty{
-                    Text(AppConstants.videoNotFound)
+                    //Text(AppConstants.videoNotFound)
+                    SearchWelcomeView(message:AppConstants.noResults)
                 }else{
                     List(videos) { video in
                         NavigationLink(destination: VideoDetailView(video: video)) {

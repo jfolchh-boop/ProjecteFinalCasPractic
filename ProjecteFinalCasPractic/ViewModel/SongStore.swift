@@ -28,7 +28,7 @@ class SongStore{
         }
         state = APIState.loading
         
-        guard let urlString = APIService.buildSearchURL(term: trimmedText, media: "music", entity: "song", limit: 10)else{
+        guard let urlString = APIService.buildSearchURL(term: trimmedText, media: "music", entity: "song", limit: AppConstants.searchLimit)else{
             state = APIState.error(AppConstants.invalidURL)
             return
         }

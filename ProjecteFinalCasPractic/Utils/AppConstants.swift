@@ -22,4 +22,5 @@ struct AppConstants {
     static let tryAgain = "Torna-ho a provar"
     static let artworkThumbnailSizeToken = "100x100bb"
     static let artworkDetailSizeToken = "600x600bb"
+    static let searchLimit = 10
 }

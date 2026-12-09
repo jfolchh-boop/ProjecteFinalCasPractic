@@ -15,13 +15,13 @@ enum APIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL: 
-            return "The URL is invalid"
+            return "No s'ha pogut iniciar la cerca. URL incorrecte"
         case .invalidResponse:
-            return "Invalid response from server"
+            return "El servidor ha retornat una resposta no vàlida."
         case .decoding(let error):
-            return "Failed to decode response: \(error.localizedDescription)"
+            return "No s'han pogut processar els resultats de la cerca: \(error.localizedDescription)"
         case .networkError(let error):
-            return "Network error: \(error.localizedDescription)"
+            return "No s'ha pogut connectar amb el servidor. Comprova la connexió a Internet: \(error.localizedDescription)"
         }
     }
 }

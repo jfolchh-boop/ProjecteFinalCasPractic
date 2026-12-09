@@ -32,7 +32,7 @@ class VideoStore{
                     state = APIState.error(AppConstants.noPrompt)
                     return
                 }
-                guard let urlString = APIService.buildSearchURL(term: trimmedText, media: "musicVideo", entity: "musicVideo", limit: 10)else{
+        guard let urlString = APIService.buildSearchURL(term: trimmedText, media: "musicVideo", entity: "musicVideo", limit: AppConstants.searchLimit)else{
                     state = APIState.error(AppConstants.invalidURL)
                     return
                 }
