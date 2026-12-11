@@ -1,6 +1,4 @@
-# Onàlia
-
-*Descobreix nova música*
+<p align="center">  <img src="docs/logo.png" width="160" alt="Emblema d'Onàlia"></p><h1 align="center">Onàlia</h1><p align="center">  <em>Descobreix nova música</em></p>
 
 ## Descripció
 
@@ -172,11 +170,9 @@ una brúixola i una ona sonora.
 La paleta cromàtica corporativa combina tons violetes
 i magentes, adaptats als modes clar i fosc.
 
-## Captures de pantalla
+## Captures de pantalla### Cançons| Pantalla inicial | Resultats de cerca | Detall ||:---:|:---:|:---:|| <img src="docs/home.png" width="220"> | <img src="docs/songs.png" width="220"> | <img src="docs/song_detail.png" width="220"> |### Videoclips| Resultats de cerca | Detall i reproducció ||:---:|:---:|| <img src="docs/video_detail.png" width="220">
 
-> [!WARNING]
-> **TODO:** Incorporar el logotip corporatiu i les captures
-> de pantalla de la versió definitiva de l'aplicació.
+> [!WARNING]> **TODO:** Incorporar la captura dels resultats de cerca> de videoclips amb el selector d'ordenació implementat.### Ordenació i mode fosc| Menú d'ordenació | Dark Mode ||:---:|:---:|| <img src="docs/sorting.png" width="220"> | <img src="docs/dark_mode.png" width="220"> |### Orientació horitzontal<p align="center">  <img src="docs/landscape.png" width="600"></p>
 
 ## Videotour
 
