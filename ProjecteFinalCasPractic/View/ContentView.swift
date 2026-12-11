@@ -24,7 +24,7 @@ struct ContentView: View {
             NavigationStack {
                 //Text("Pantalla de perfil")
                 VideosView()
-                    .navigationTitle("Videos Musicals")
+                    .navigationTitle("Vídeos Musicals")
                     .navigationBarTitleDisplayMode(.inline)
                 
             }

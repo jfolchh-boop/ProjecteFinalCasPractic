@@ -16,7 +16,7 @@ struct VideosView: View {
             switch videoStore.state {
             case .idle:
                 //Text("Escriu per cercar cançons")
-                SearchWelcomeView(message:"Escriu per començar la cerca de videoclips")
+                SearchWelcomeView(message:AppConstants.welcomeMessage)
 
             case .loading:
                 ProgressView()
@@ -36,6 +36,7 @@ struct VideosView: View {
             case .error(let errorMessage):
                 VStack{
                     Text(errorMessage)
+                        .multilineTextAlignment(.center)
                     Button(AppConstants.tryAgain){
                         //print("Reintentant la cerca:", searchText)
                         videoStore.getDataFromAPI(term: searchText)
@@ -48,7 +49,7 @@ struct VideosView: View {
             text: $searchText,
             placement:
                     .navigationBarDrawer(displayMode: .always),
-            prompt: AppConstants.promptVideoclip
+            prompt: AppConstants.searchPrompt
         )
         .onSubmit(of: .search) {
             videoStore.getDataFromAPI(term: searchText)

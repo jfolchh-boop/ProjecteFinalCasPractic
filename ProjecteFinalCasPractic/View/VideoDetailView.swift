@@ -24,8 +24,10 @@ struct VideoDetailView: View {
                 .padding()
                 Text(video.trackName)
                     .font(.title2.bold())
+                    .multilineTextAlignment(.center)
                 Text(video.artistName)
                     .font(.title3)
+                    .multilineTextAlignment(.center)
                     .padding()
                 if let previewUrl = video.previewUrl {
                     if let videoUrl = URL(string:previewUrl){
@@ -48,6 +50,7 @@ struct VideoDetailView: View {
                     if let genreName = video.primaryGenreName {
                         Text(genreName)
                             .font(.body)
+                            .multilineTextAlignment(.trailing)
                     }else {
                         Text(AppConstants.noInfo)
                             .font(.subheadline.italic())

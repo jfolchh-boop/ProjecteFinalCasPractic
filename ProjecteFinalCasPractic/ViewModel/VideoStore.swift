@@ -29,7 +29,7 @@ class VideoStore{
         
         let trimmedText = term.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard trimmedText.isEmpty == false else {
-                    state = APIState.error(AppConstants.noPrompt)
+                    state = APIState.idle
                     return
                 }
         guard let urlString = APIService.buildSearchURL(term: trimmedText, media: "musicVideo", entity: "musicVideo", limit: AppConstants.searchLimit)else{

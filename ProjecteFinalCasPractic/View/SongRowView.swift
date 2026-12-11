@@ -13,20 +13,26 @@ struct SongRowView: View {
     
     var body: some View {
         HStack (spacing: 15){
-            ArtworkView(artworkUrl: song.artworkUrl, imageSize: 90)
+            ArtworkView(
+                artworkUrl: song.artworkUrl,
+                imageSize: AppConstants.rowImageSize
+            )
                 
             VStack (alignment: .leading){
                 //apareix centrat. s'ha de formatar correctament.
                 Text(song.trackName)
                     .font(.headline.bold())
+                    .lineLimit(2)
                 Text(song.artistName)
                     .font(.subheadline)
                 if let album=song.collectionName {
                     Text(album)
-                        .font(.body)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }else {
                     Text(AppConstants.noInfo)
                         .font(.subheadline.italic())
+                        .foregroundStyle(.secondary)
                 }
             }
             //.padding()

@@ -28,8 +28,12 @@ struct VideoRowView: View {
                 if let milliseconds = video.trackTimeMillis {
                     //Text(TrackFormatter.duration(milliseconds: milliseconds)) //(Josep) aqui  posava etiqueta millieseconds perque la funcio que havia fet jo no tenia el _
                     Text(TrackFormatter.formatTrackTime(milliseconds))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 } else {
-                    Text("Temps no obtingut")
+                    Text(AppConstants.noInfo)
+                        .font(.subheadline.italic())
+                        .foregroundStyle(.secondary)
                 }
             }
 

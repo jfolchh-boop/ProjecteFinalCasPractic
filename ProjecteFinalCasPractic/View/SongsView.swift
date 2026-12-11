@@ -16,7 +16,7 @@ struct SongsView: View {
             switch(songStore.state){
             case .idle:
                 //Text("Escriu per cercar cançons")
-                SearchWelcomeView(message:"Escriu per començar la cerca")
+                SearchWelcomeView(message:AppConstants.welcomeMessage)
             case .loading:
                 ProgressView()
             case .loaded(let songs):
@@ -59,16 +59,18 @@ struct SongsView: View {
             case .error(let errorMessage):
                 VStack {
                     Text(errorMessage)
+                        .multilineTextAlignment(.center)
                     Button(AppConstants.tryAgain){
                         songStore.getDataFromAPI(term: searchText)
                     }
                 }
+                .padding(.horizontal, 24)
             }
         }
         // Mostrar el cercador i vincular el text.
         .searchable(text: $searchText,
                     placement:.navigationBarDrawer(displayMode: .always),
-                    prompt: AppConstants.promptSong)
+                    prompt: AppConstants.searchPrompt)
         // Executar la cerca quan es confirma.
         .onSubmit(of: .search) {
             songStore.getDataFromAPI(term: searchText)
