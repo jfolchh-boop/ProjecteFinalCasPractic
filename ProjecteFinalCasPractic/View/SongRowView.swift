@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct SongRowView: View {
-    //private let imageSize: CGFloat = 90
     let song: Track
     
     var body: some View {

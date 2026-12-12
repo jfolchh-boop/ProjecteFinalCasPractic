@@ -26,7 +26,7 @@ struct VideoRowView: View {
                     .font(.subheadline)
 
                 if let milliseconds = video.trackTimeMillis {
-                    //Text(TrackFormatter.duration(milliseconds: milliseconds)) //(Josep) aqui  posava etiqueta millieseconds perque la funcio que havia fet jo no tenia el _
+                     //(Josep) aqui  posava etiqueta millieseconds perque la funcio que havia fet jo no tenia el _
                     Text(TrackFormatter.formatTrackTime(milliseconds))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -43,17 +43,5 @@ struct VideoRowView: View {
 }
 
 #Preview {
-   /* VideoRowView(video: Track(
-        id: 1,
-        trackName: "Bohemian Rhapsody",
-        artistName: "Queen",
-        primaryGenreName: nil,
-        releaseDate: nil,
-        collectionName: "A Night at the Opera",
-        trackTimeMillis: nil,
-        trackPrice: nil,
-        currency: nil,
-        artworkUrl: nil,
-        previewUrl: nil
-    ))*/
+   
 }

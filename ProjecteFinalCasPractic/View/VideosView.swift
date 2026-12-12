@@ -15,7 +15,6 @@ struct VideosView: View {
         VStack {
             switch videoStore.state {
             case .idle:
-                //Text("Escriu per cercar cançons")
                 SearchWelcomeView(message:AppConstants.welcomeMessage)
 
             case .loading:
@@ -23,7 +22,6 @@ struct VideosView: View {
 
             case .loaded(let videos):
                 if videos.isEmpty{
-                    //Text(AppConstants.videoNotFound)
                     SearchWelcomeView(message:AppConstants.noResults)
                 }else{
                     VStack {

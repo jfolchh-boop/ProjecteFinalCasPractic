@@ -45,7 +45,6 @@ struct SongsView: View {
                                     Text(songStore.sortOption.rawValue)
                                     Image(systemName: "arrow.up.arrow.down")
                                 }
-                                //.padding()
                             }
                         }
                         .padding(.horizontal)

@@ -8,6 +8,19 @@ import SwiftUI
 
 struct ContentView: View {
     
+    //Afegim preferencies
+    @AppStorage("appAppearance") private var appearance = "system"
+
+    private var selectedColorScheme: ColorScheme? {
+        switch appearance {
+        case "light":
+            return .light
+        case "dark":
+            return .dark
+        default:
+            return nil
+        }
+    }
     
     var body: some View {
         TabView {
@@ -31,10 +44,16 @@ struct ContentView: View {
             .tabItem {
                 Label("Videos Musicals", systemImage: "video")
             }
+            NavigationStack {
+                //Preferencies
+                SettingsView()
+            }
+            .tabItem {
+                Label("Preferències", systemImage: "gearshape")
+            }
         }
-        /*
-        .padding()
-         */
+        .preferredColorScheme(selectedColorScheme) //unifiquem diseseny
+        
     }
 }
 

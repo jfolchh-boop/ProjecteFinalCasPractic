@@ -56,7 +56,6 @@ class SongStore{
     }
     
     func setSortOption(_ option: SortOption) {
-        //print(option.rawValue)
         sortOption = option
             if case APIState.loaded(let tracks) = state {
                 state = APIState.loaded(TrackSorter.sortTracks(tracks, by: sortOption))
