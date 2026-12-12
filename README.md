@@ -268,9 +268,7 @@ Vídeo demostratiu del funcionament de l'aplicació,
 les funcionalitats extra, l'arquitectura del projecte
 i els principals reptes tècnics del desenvolupament.
 
-[Visualitza el videotour d'Onàlia]
-> [!NOTE]
-> Videotour pendent de publicació.
+[Visualitza el videotour d'Onàlia](https://drive.google.com/file/d/1TlgYMucsCsaekB3_1Ck2JDtu553Hth7K/view?usp=drive_link)
 
 ## Autoria
 
