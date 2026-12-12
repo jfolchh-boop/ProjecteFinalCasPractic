@@ -26,9 +26,35 @@ struct VideosView: View {
                     //Text(AppConstants.videoNotFound)
                     SearchWelcomeView(message:AppConstants.noResults)
                 }else{
-                    List(videos) { video in
-                        NavigationLink(destination: VideoDetailView(video: video)) {
-                            VideoRowView(video: video)
+                    VStack {
+                        HStack {
+                            Spacer()
+
+                            Menu {
+                                Button(SortOption.title.rawValue) {
+                                    videoStore.setSortOption(.title)
+                                }
+
+                                Button(SortOption.duration.rawValue) {
+                                    videoStore.setSortOption(.duration)
+                                }
+
+                                Button(SortOption.releaseDate.rawValue) {
+                                    videoStore.setSortOption(.releaseDate)
+                                }
+                            } label: {
+                                Label(
+                                    videoStore.sortOption.rawValue,
+                                    systemImage: "arrow.up.arrow.down"
+                                )
+                            }
+                        }
+                        .padding(.horizontal)
+
+                        List(videos) { video in
+                            NavigationLink(destination: VideoDetailView(video: video)) {
+                                VideoRowView(video: video)
+                            }
                         }
                     }
                 }
