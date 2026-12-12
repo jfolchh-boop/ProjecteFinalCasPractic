@@ -25,4 +25,6 @@ struct AppConstants {
     static let artworkThumbnailSizeToken = "100x100bb"
     static let artworkDetailSizeToken = "600x600bb"
     static let searchLimit = 10
+    static let videoWelcomeTitle = "Cerca vídeos"
+    static let songWelcomeTitle = "Cerca música"
 }

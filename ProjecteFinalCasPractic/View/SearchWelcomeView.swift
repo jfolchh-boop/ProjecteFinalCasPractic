@@ -7,10 +7,15 @@
 
 import SwiftUI
 
-struct SearchWelcomeView : View {
+struct SearchWelcomeView: View {
+
     let message: String
+
+    // Permet personalitzar el títol segons si estem cercant cançons o videoclips.
+    let title: String
+
     @Environment(\.verticalSizeClass) private var verticalSizeClass //Ens permet saber si l'espai vertical disponible és reduït pq amb landscape en aquesta pantalla alguns elements quedaven tallats.
-    
+
     private var logo: some View {
         Image("BrandLogo")
             .resizable()
@@ -18,7 +23,7 @@ struct SearchWelcomeView : View {
             .frame(width: 120, height: 120)
             .cornerRadius(25)
     }
-    
+
     private var welcomeText: some View {
         VStack {
             Text("Onàlia")
@@ -34,11 +39,12 @@ struct SearchWelcomeView : View {
                         endPoint: .trailing
                     )
                 )
-            
-            Text("Descobreix nova música")
+
+            // Mostrem el títol que rebem des de la vista corresponent.
+            Text(title)
                 .font(.title3)
                 .fontWeight(.bold)
-            
+
             Text(message)
                 .font(.body)
                 .fontWeight(.semibold)
@@ -46,27 +52,29 @@ struct SearchWelcomeView : View {
                 .padding()
         }
     }
-    
+
     var body: some View {
-            Group {
-                if verticalSizeClass == .compact {
-                    HStack(spacing: 25) {
-                        logo
-                        welcomeText
-                    }
-                } else {
-                    VStack {
-                        logo
-                        welcomeText
-                    }
+        Group {
+            if verticalSizeClass == .compact {
+                HStack(spacing: 25) {
+                    logo
+                    welcomeText
+                }
+            } else {
+                VStack {
+                    logo
+                    welcomeText
                 }
             }
-            .padding(15)
-            .multilineTextAlignment(.center)
         }
-    
+        .padding(15)
+        .multilineTextAlignment(.center)
+    }
 }
 
 #Preview {
-    SearchWelcomeView(message: "Escriu per començar la cerca")
+    SearchWelcomeView(
+        message: AppConstants.welcomeMessage,
+        title: AppConstants.videoWelcomeTitle
+    )
 }
