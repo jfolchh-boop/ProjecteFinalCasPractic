@@ -1,4 +1,12 @@
-<p align="center">  <img src="docs/logo.png" width="160" alt="Emblema d'Onàlia"></p><h1 align="center">Onàlia</h1><p align="center">  <em>Descobreix nova música</em></p>
+<p align="center">
+  <img src="docs/logo.png" width="160" alt="Emblema d'Onàlia">
+</p>
+
+<h1 align="center">Onàlia</h1>
+
+<p align="center">
+  <em>Descobreix nova música</em>
+</p>
 
 ## Descripció
 
@@ -15,10 +23,11 @@ l'assignatura Programació interactiva iOS del Grau
 d'Enginyeria Multimèdia de La Salle, durant el curs
 2026-2027.
 
+
 ## Funcionalitats principals
 
 - Cerca de cançons i videoclips mitjançant l'API d'iTunes.
-- Navegació independent entre les dues seccions de l'aplicació.
+- Navegació independent entre les seccions de cançons i videoclips.
 - Visualització dels resultats amb caràtula, títol i artista.
 - Consulta de la informació detallada de cançons i videoclips.
 - Reproducció de previsualitzacions de videoclips.
@@ -32,7 +41,8 @@ d'Enginyeria Multimèdia de La Salle, durant el curs
 
 ### Ordenació de resultats
 
-L'aplicació permet ordenar els resultats segons tres criteris:
+L'aplicació permet ordenar els resultats de les cerques
+de cançons i videoclips segons tres criteris:
 
 - Títol (A-Z).
 - Durada (de menor a major).
@@ -40,13 +50,21 @@ L'aplicació permet ordenar els resultats segons tres criteris:
 
 L'ordenació es realitza localment, sense generar noves
 peticions a l'API, i es conserva el criteri seleccionat
-entre cerques.
+entre cerques de cada pestanya.
 
-### Segona funcionalitat extra
+### Pantalla de preferències
 
-> [!WARNING]
-> **TODO:** Incorporar la descripció de la funcionalitat
-> extra desenvolupada per en Josep.
+L'aplicació incorpora una pantalla de preferències que
+permet personalitzar-ne l'aparença visual mitjançant
+tres opcions:
+
+- Sistema: adapta l'aparença a la configuració del dispositiu.
+- Clar: manté l'aplicació en mode clar.
+- Fosc: manté l'aplicació en mode fosc.
+
+Els canvis s'apliquen de manera immediata a tota
+l'aplicació i la preferència seleccionada es desa
+localment, de manera que es conserva entre sessions.
 
 ## Arquitectura
 
@@ -68,6 +86,11 @@ el protocol Codable.
 Conté les vistes desenvolupades amb SwiftUI i s'encarrega
 de presentar la informació i gestionar la interacció
 amb l'usuari.
+
+La vista SettingsView permet configurar l'aparença de
+l'aplicació. La preferència seleccionada es comparteix
+amb ContentView mitjançant @AppStorage, que permet
+emmagatzemar-la de manera persistent.
 
 ### ViewModel
 
@@ -93,26 +116,65 @@ visual i funcional de l'aplicació.
 ### Esquema de l'arquitectura
 
 ```text
-              ContentView
-                   │
-        ┌──────────┴──────────┐
-        │                     │
-    SongsView             VideosView
-        ↕                     ↕
-    SongStore             VideoStore
-        │                     │
-        └──────────┬──────────┘
-                   │
-              APIService
-                   ↕
-           iTunes Search API
+                    ContentView
+                         │
+        ┌────────────────┼────────────────┐
+        │                │                │
+    SongsView        VideosView      SettingsView
+        ↕                ↕                ↕
+    SongStore        VideoStore       @AppStorage
+        │                │
+        └────────┬───────┘
+                 │
+            APIService
+                 ↕
+         iTunes Search API
 ```
+
+Les seccions de cançons i videoclips disposen de
+ViewModels independents i comparteixen el model de dades
+i la capa de xarxa.
+
+La pantalla de preferències gestiona la configuració
+visual mitjançant @AppStorage, sense necessitat
+d'accedir a l'API.
+
 
 ## Estructura del projecte
 
-> [!WARNING]
-> **TODO:** Incorporar l'estructura definitiva de carpetes
-> i fitxers del projecte.
+```text
+ProjecteFinalCasPractic/
+├── ProjecteFinalCasPractic.xcodeproj/
+├── ProjecteFinalCasPractic/
+│   ├── Assets.xcassets/
+│   ├── Model/
+│   │   ├── APIError.swift
+│   │   ├── APIService.swift
+│   │   ├── APIState.swift
+│   │   ├── SortOption.swift
+│   │   └── Track.swift
+│   ├── View/
+│   │   ├── ArtworkView.swift
+│   │   ├── ContentView.swift
+│   │   ├── SearchWelcomeView.swift
+│   │   ├── SettingsView.swift
+│   │   ├── SongDetailView.swift
+│   │   ├── SongRowView.swift
+│   │   ├── SongsView.swift
+│   │   ├── VideoDetailView.swift
+│   │   ├── VideoRowView.swift
+│   │   └── VideosView.swift
+│   ├── ViewModel/
+│   │   ├── SongStore.swift
+│   │   └── VideoStore.swift
+│   ├── Utils/
+│   │   ├── AppConstants.swift
+│   │   ├── TrackFormatter.swift
+│   │   └── TrackSorter.swift
+│   └── ProjecteFinalCasPracticApp.swift
+├── docs/
+└── README.md
+```
 
 ## Tecnologies utilitzades
 
@@ -136,21 +198,17 @@ d'Apple, sense dependències externes.
 ### Requisits
 
 - Ordinador amb macOS.
-- Xcode.
-- Simulador d'iOS o dispositiu iOS compatible.
+- Xcode 26.3.
+- Simulador o dispositiu amb iOS 26.2 o posterior.
 - Connexió a Internet per accedir a l'API d'iTunes.
-
-> [!WARNING]
-> **TODO:** Especificar la versió mínima d'iOS i la versió
-> de Xcode utilitzada durant el desenvolupament.
 
 ### Passos d'instal·lació
 
 1. Clonar el repositori o descarregar-lo en format ZIP. 
 2. Obrir el fitxer `ProjecteFinalCasPractic.xcodeproj`
    amb Xcode.
-4. Seleccionar un simulador d'iPhone.
-5. Executar l'aplicació mitjançant el botó Run de Xcode.
+3. Seleccionar un simulador d'iPhone.
+4. Executar l'aplicació mitjançant el botó Run de Xcode.
 
 No cal instal·lar dependències externes ni configurar
 cap clau d'accés a l'API.
@@ -170,19 +228,49 @@ una brúixola i una ona sonora.
 La paleta cromàtica corporativa combina tons violetes
 i magentes, adaptats als modes clar i fosc.
 
-## Captures de pantalla### Cançons| Pantalla inicial | Resultats de cerca | Detall ||:---:|:---:|:---:|| <img src="docs/home.png" width="220"> | <img src="docs/songs.png" width="220"> | <img src="docs/song_detail.png" width="220"> |### Videoclips| Resultats de cerca | Detall i reproducció ||:---:|:---:|| <img src="docs/video_detail.png" width="220">
+## Captures de pantalla
 
-> [!WARNING]> **TODO:** Incorporar la captura dels resultats de cerca> de videoclips amb el selector d'ordenació implementat.### Ordenació i mode fosc| Menú d'ordenació | Dark Mode ||:---:|:---:|| <img src="docs/sorting.png" width="220"> | <img src="docs/dark_mode.png" width="220"> |### Orientació horitzontal<p align="center">  <img src="docs/landscape.png" width="600"></p>
+### Cançons
+
+| Pantalla inicial | Resultats de cerca | Detall |
+|:---:|:---:|:---:|
+| <img src="docs/home.png" width="220"> | <img src="docs/songs.png" width="220"> | <img src="docs/song_detail.png" width="220"> |
+
+### Videoclips
+
+| Resultats de cerca | Detall del videoclip |
+| :---: | :---: |
+| <img src="docs/videos.jpeg" width="220" alt="Llista de videoclips"> | <img src="docs/video_detail.png" width="220" alt="Detall del videoclip"> |
+
+### Funcionalitats extra
+
+| Ordenació de resultats | Pantalla de preferències |
+| :---: | :---: |
+| <img src="docs/sorting.png" width="220" alt="Menú d'ordenació"> | <img src="docs/settings.jpeg" width="220" alt="Pantalla de preferències"> |
+
+### Adaptació visual
+
+**Mode fosc**
+
+<p align="left">
+  <img src="docs/dark_mode.png" width="220" alt="Mode fosc">
+</p>
+
+**Orientació horitzontal**
+
+<p align="left">
+  <img src="docs/landscape.png" width="600" alt="Orientació horitzontal">
+</p>
 
 ## Videotour
 
-Vídeo de presentació d'Onàlia, en què es mostra el
-funcionament de l'aplicació, les funcionalitats extra,
-l'arquitectura del projecte i els principals reptes
-tècnics del desenvolupament.
+Vídeo demostratiu del funcionament de l'aplicació,
+les funcionalitats extra, l'arquitectura del projecte
+i els principals reptes tècnics del desenvolupament.
 
-> [!WARNING]
-> **TODO:** Incorporar l'enllaç al videotour.
+[Visualitza el videotour d'Onàlia]
+> [!NOTE]
+> Videotour pendent de publicació.
 
 ## Autoria
 
